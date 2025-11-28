@@ -1,0 +1,182 @@
+Summary (One-liner):
+
+React.js is a JavaScript library for
+building fast, reusable, and interactive user interfaces
+using a component-based and declarative approach.
+
+/***************************************************************************************************************/
+1. What is ReactJS?
+
+Question: What is ReactJS and why use it?
+
+Answer:
+ReactJS is a JavaScript library for building user interfaces.
+ It lets you create reusable components that manage their own state and render UI efficiently.
+
+Key points:
+Component-based: UI is split into reusable pieces (components).
+Declarative: You describe what UI should look like, React handles the how.
+Virtual DOM: Updates UI efficiently by comparing changes before touching the real DOM.
+
+How to imagine it: Think of React like LEGO blocks. Each block is a component. You can reuse it and stack them to build the UI.
+
+/***************************************************************************************************************/
+2. Components
+
+Question: What are components in React?
+
+Answer:
+Components are the building blocks of a React app. They are functions or classes that return JSX (HTML-like syntax for UI).
+
+Two types of components:
+
+Function Components – Modern way, simple functions:
+
+function Greeting() {
+  return <h1>Hello, World!</h1>;
+}
+
+
+Class Components – Older way, use extends React.Component:
+
+class Greeting extends React.Component {
+  render() {
+    return <h1>Hello, World!</h1>;
+  }
+}
+
+
+Tip: Learn function components first—they are simpler and modern React uses them almost everywhere.
+
+Imagine it: Each component is like a small robot: you tell it what to show and it handles the display.
+
+/***************************************************************************************************************/
+3. JSX (JavaScript XML)
+
+Question: What is JSX and why do we use it?
+
+Answer:
+JSX is a syntax that looks like HTML but is used inside JavaScript. React converts it to React.createElement() 
+calls behind the scenes.
+
+const element = <h1>Hello JSX</h1>;
+
+
+Key point: JSX makes writing UI more readable and intuitive.
+
+Imagine it: JSX is like HTML dressed in a JavaScript outfit. It combines logic and UI seamlessly.
+
+/***************************************************************************************************************/
+
+4. Props (Properties)
+
+Question: What are props in React?
+
+Answer:
+Props are inputs to components. They are read-only and let you pass data from a parent to a child component.
+
+function Greeting({ name }) {
+  return <h1>Hello, {name}!</h1>;
+}
+
+<Greeting name="Sandeep" />
+
+
+name="Sandeep" is a prop.
+
+Props are immutable inside the child.
+
+Imagine it: Props are like letters you send to a component. The component can read the letter but can’t change it.
+
+/***************************************************************************************************************/
+
+5. State
+
+Question: What is state in React?
+
+Answer:
+State is internal data that a component manages. Unlike props, state can change over time, usually due to user actions.
+
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+
+
+useState is a React hook for managing state in function components.
+
+Imagine it: State is like a component’s memory. Props are the letters it receives, state is what it remembers and can change.
+
+/***************************************************************************************************************/
+
+7. Conditional Rendering
+
+Question: How do you show something only sometimes?
+
+Answer: Use JavaScript logic inside JSX:
+
+{isLoggedIn ? <Dashboard /> : <Login />}
+
+
+Other options: && operator:
+
+{showMessage && <p>Welcome!</p>}
+
+
+Imagine it: It’s like traffic lights—React decides which component to show based on conditions.
+
+/***************************************************************************************************************/
+
+8. Lists & Keys
+
+Question: How to render multiple items dynamically?
+
+Answer: Use map() and unique keys:
+
+const names = ["Alice", "Bob", "Charlie"];
+
+<ul>
+  {names.map((name, index) => (
+    <li key={index}>{name}</li>
+  ))}
+</ul>
+
+
+Keys help React identify which items changed, added, or removed.
+
+Imagine it: Keys are name tags for React to track each item efficiently.
+
+/***************************************************************************************************************/
+
+9. Lifecycle Methods (Class Components)
+
+Question: What is the React component lifecycle?
+
+Answer: Lifecycle methods control what happens at different stages of a component: mount, update, unmount.
+
+Mount: componentDidMount() – runs after the component is first rendered.
+
+Update: componentDidUpdate() – runs after a re-render.
+
+Unmount: componentWillUnmount() – runs before the component is removed.
+
+In Function Components: Use useEffect() hook instead.
+
+import { useEffect } from "react";
+
+useEffect(() => {
+  console.log("Component mounted!");
+}, []); // [] = run once
+
+
+Imagine it: Lifecycle methods are checkpoints in a component’s life.
+
+

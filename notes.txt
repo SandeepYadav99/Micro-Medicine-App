@@ -1,0 +1,17 @@
+1. npm install -g expo-cli 
+2. eas login 
+3. eas build --profile development --platform android
+3. eas build --profile preview --platform android
+4. eas build => SHA1 FINGERPRINT
+5. npx expo start --dev-client
+6. npx expo prebuild
+7. --legacy-peer-deps
+8. npm info react-native-fast-image
+9. npx expo doctor or npx expo-doctor  or npx expo-doctor --verbose
+
+
+npm i @react-navigation/native @react-navigation/native-stack lottie-react-native react-native-svg react-native-svg-transformer react-native-renimated 
+react-native-gesture-handler react-native-mmkv react-native-responsive-fontsize react-native-safe-area-context react-native-screens react-native-video react-native-sound-player zustand
+
+
+

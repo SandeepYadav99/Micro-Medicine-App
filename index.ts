@@ -1,8 +1,19 @@
-import { registerRootComponent } from 'expo';
+import { enableScreens } from "react-native-screens";
+enableScreens();
 
-import App from './App';
+// Add type guards and set allowFontScaling to false globally
+import { registerRootComponent } from "expo";
+import { Text, TextInput } from "react-native";
+import App from "./App";
+if ((Text as any).defaultProps == null) {
+  (Text as any).defaultProps = {};
+}
+(Text as any).defaultProps.allowFontScaling = false;
 
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
+if ((TextInput as any).defaultProps == null) {
+  (TextInput as any).defaultProps = {};
+}
+(TextInput as any).defaultProps.allowFontScaling = false;
+
+// Register the main component
 registerRootComponent(App);
